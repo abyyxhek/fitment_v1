@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+:root {
+  --primary: #0A84FF;
+  --background: #fafafb;
+  --foreground: #0f1115;
+  --border: rgba(15, 17, 21, 0.08);
+  --card: #ffffff;
+}
+
+.dark {
+  --primary: #0A84FF;
+  --background: #090a0d;
+  --foreground: #f3f4f6;
+  --border: rgba(255, 255, 255, 0.06);
+  --card: #121318;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: 'General Sans', sans-serif;
+  margin: 0;
+  background-image: radial-gradient(rgba(255,255,255,0.015) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Custom styles and animations */
+@layer utilities {
+  .text-gradient {
+    background: linear-gradient(135deg, #0A84FF 0%, #00C6FF 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
