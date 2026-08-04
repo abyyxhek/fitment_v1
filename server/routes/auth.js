@@ -1,5 +1,6 @@
 import express from "express";
 import jwt from "jsonwebtoken";
+import bcrypt from "bcryptjs";
 import User from "../models/User.js";
 import asyncWrapper from "../utils/asyncWrapper.js";
 import { validateBody } from "../middleware/validate.js";
@@ -21,7 +22,8 @@ router.post(
     if (existing) {
       return res.status(400).json({ error: "User already exists" });
     }
-    const user = new User({ name, email, passwordHash: password });
+    const hashedPassword = await bcrypt.hash(password, 12);
+    const user = new User({ name, email, passwordHash: hashedPassword });
     await user.save();
     if (!process.env.JWT_SECRET) {
       console.error('JWT_SECRET is not configured.');

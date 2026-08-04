@@ -30,6 +30,8 @@ const userSchema = new mongoose.Schema(
 // Hash the password before saving (only when modified).
 userSchema.pre('save', async function hashPassword(next) {
   if (!this.isModified('passwordHash')) return next();
+  // Skip if already a bcrypt hash
+  if (typeof this.passwordHash === 'string' && this.passwordHash.startsWith('$2')) return next();
   try {
     const salt = await bcrypt.genSalt(12);
     this.passwordHash = await bcrypt.hash(this.passwordHash, salt);
